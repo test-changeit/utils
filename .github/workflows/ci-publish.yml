@@ -27,9 +27,12 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: Setup npm
-        uses: rosen-bridge/operation/.github/actions/setup-npm@master
+        uses: test-changeit/operation/.github/actions/setup-npm@dev
         with:
           npm_version: ${{ vars.NPM_VERSION }}
+
+      - name: check npm version
+        run: npm --version
 
       - name: Install Dependencies
         run: npm ci
