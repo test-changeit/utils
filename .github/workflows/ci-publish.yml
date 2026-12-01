@@ -23,13 +23,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: ${{ vars.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
-
-      - name: Setup npm
-        uses: test-changeit/operation/.github/actions/setup-npm@dev
-        with:
-          npm_version: ${{ vars.NPM_VERSION }}
 
       - name: check npm version
         run: npm --version
